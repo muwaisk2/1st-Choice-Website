@@ -1,0 +1,207 @@
+/* ===================== */
+/* NAVBAR BASE STYLES    */
+/* ===================== */
+.navbar {
+    position: fixed;
+    top: 5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 0.8rem 2rem;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    width: auto;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Nav links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    display: inline-block;
+}
+
+.nav-links a {
+    position: relative;
+    text-decoration: none;
+    color: #00FFFF;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+/* White dot effect */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    width: 6px;
+    height: 6px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+.nav-links a:hover::after {
+    transform: translateX(-50%) scale(1);
+}
+
+/* ===================== */
+/* HAMBURGER MENU (LEFT) */
+/* ===================== */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    position: absolute;
+    left: -2rem; /* Left side */
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #00FFFF;
+    border-radius: 2px;
+    transition: 0.3s ease;
+}
+
+/* Hamburger animation */
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ===================== */
+/* RESPONSIVE QUERIES    */
+/* ===================== */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.6rem 1.5rem;
+        border-radius: 10px;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+    }
+
+    .nav-links {
+        gap: 1.5rem;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 120%;
+        left: 0; /* Slide in from left */
+        flex-direction: column;
+        background: rgba(0, 0, 0, 0.9);
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        gap: 1rem;
+
+        /* hidden by default */
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Open state */
+    .nav-links.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(0);
+    }
+
+    /* Wave animation for each link */
+    .nav-links.open li {
+        opacity: 0;
+        transform: translateX(-20px);
+        animation: waveSlide 0.4s forwards;
+    }
+
+    .nav-links.open li:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+    .nav-links.open li:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+    .nav-links.open li:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+    .nav-links.open li:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+    .nav-links.open li:nth-child(5) {
+        animation-delay: 0.5s;
+    }
+    .nav-links.open li:nth-child(6) {
+        animation-delay: 0.6s;
+    }
+
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .nav-links a::after {
+        bottom: -4px;
+        width: 5px;
+        height: 5px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* ===================== */
+/* KEYFRAMES             */
+/* ===================== */
+@keyframes waveSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
