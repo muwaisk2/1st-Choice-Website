@@ -47,13 +47,13 @@ body, html {
     -o-border-radius: 5px;
 }
 .product-button:hover {
-    background-color: #00ffe6;
-    transform: scale(1.2);
-    color: black;
-    -webkit-transform: scale(1.2);
-    -moz-transform: scale(1.2);
-    -ms-transform: scale(1.2);
-    -o-transform: scale(1.2);
+  background-color: #00ffe6;
+  color: black;
+  transform: scale(1.1);
+  -webkit-transform: scale(1.1);
+  -moz-transform: scale(1.1);
+  -ms-transform: scale(1.1);
+  -o-transform: scale(1.15);
 }
 
 

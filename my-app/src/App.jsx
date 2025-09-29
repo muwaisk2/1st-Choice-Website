@@ -139,7 +139,7 @@ function App() {
                     <span className="dynamic-text">{displayText}</span>
                     <span className="cursor">|</span>
                 </h2>
-                <button className="product-button" onClick={() => goToProductsSection("BEC44PL - 09HIGH RISK/MAXIMUM SECURITY (60 - 80A)")}>View Our Products</button>
+                <button className="product-button" onClick={() => goToProductsSection("BEC44PL - 09HIGH RISK/MAXIMUM SECURITY (60 - 80A)")}><FaBolt /> View Our Products</button>
             </header>
 
             <main>
@@ -202,7 +202,7 @@ function App() {
                                             <li key={i}><FaCheckCircle style={{ color: "#00c3ff", marginRight: "5px" }} /> {feat}</li>
                                         ))}
                                     </ul>
-                                    <button className="buy-button shimmer" onClick={() => goToMailSection(product.name)}>Buy Now</button>
+                                    <button className="buy-button shimmer" onClick={() => goToMailSection(product.name)}><FaBolt /> Buy Now</button>
                                 </div>
                             ))}
                         </div>
@@ -260,7 +260,7 @@ function App() {
                             <input type="text" name="product" placeholder="Product" value={mailForm.product} onChange={handleChange} className={errors.product ? "error-input" : ""}/>
                             {errors.product && <small className="error-text">{errors.product}</small>}
                             <textarea name="message" placeholder="Message" rows={5} value={mailForm.message} onChange={handleChange}></textarea>
-                            <button className="buy-button shimmer" onClick={handleSend}>Send Email</button>
+                            <button className="buy-button shimmer" onClick={handleSend}><FaEnvelope /> Send Email</button>
                         </div>
                         {showSuccess && <div className="success-notification">✅ Email window opened successfully!</div>}
                     </div>
